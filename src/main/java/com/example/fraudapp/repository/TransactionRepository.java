@@ -15,17 +15,17 @@ import java.util.List;
 @Repository
 public interface TransactionRepository extends JpaRepository<Transaction, Long> {
     List<Transaction> findByAccountId(String accountId);
-    List<Transaction> findByAccountIdAndCategory(String accountId, String category);
+    List<Transaction> findByAccountIdAndCategory(String accountId, Category category);
     List<Transaction> findByStatus(Status status);
 
-//    @Query("SELECT t FROM Transaction t WHERE t.accountId = :accountId " +
-//            "AND t.category = :category " +
-//            "AND t.amount < :maxAmount " +
-//            "AND t.timestamp >= :windowStart")
-//    List<Transaction> findRecentLowValueTransactions(
-//            @Param("accountId") String accountId,
-//            @Param("category") Category category,
-//            @Param("maxAmount") BigDecimal maxAmount,
-//            @Param("windowStart") LocalDateTime windowStart
-//    );
+    @Query("SELECT t FROM Transaction t WHERE t.accountId = :accountId " +
+            "AND t.category = :category " +
+            "AND t.amount < :maxAmount " +
+            "AND t.timestamp >= :windowStart")
+    List<Transaction> findRecentLowValueTransactions(
+            @Param("accountId") String accountId,
+            @Param("category") Category category,
+            @Param("maxAmount") BigDecimal maxAmount,
+            @Param("windowStart") LocalDateTime windowStart
+    );
 }

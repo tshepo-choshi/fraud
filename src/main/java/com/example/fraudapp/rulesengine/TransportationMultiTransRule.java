@@ -24,26 +24,26 @@ public class TransportationMultiTransRule implements RulesEngine {
 
     @Override
     public Optional<String> evaluateTransaction(Transaction transaction) {
-//        if(transaction.getCategory() == Category.TRANSPORTATION) {
-//            LocalDateTime windowStart = transaction.getTimestamp().minusMinutes(TIME_WINDOW_MINUTES);
-//
-//            List<Transaction> pastLowValueTxList = repository.findRecentLowValueTransactions(
-//                    transaction.getAccountId(),
-//                    Category.TRANSPORTATION,
-//                    AMOUNT_LIMIT,
-//                    windowStart
-//            );
-//
-//            int totalTransactionCount = pastLowValueTxList.size() + 1;
-//
-//            if (totalTransactionCount > MAX_ALLOWED_TX_COUNT) {
-//                return Optional.of(String.format(
-//                        "Card testing signature detected: Account executed %d low-value TRANSPORTATION " +
-//                                "transactions (under R80.00) within a rolling %d-minute window.",
-//                        totalTransactionCount, TIME_WINDOW_MINUTES
-//                ));
-//            }
-//        }
+        if(transaction.getCategory() == Category.TRANSPORTATION) {
+            LocalDateTime windowStart = transaction.getTimestamp().minusMinutes(TIME_WINDOW_MINUTES);
+
+            List<Transaction> pastLowValueTxList = repository.findRecentLowValueTransactions(
+                    transaction.getAccountId(),
+                    Category.TRANSPORTATION,
+                    AMOUNT_LIMIT,
+                    windowStart
+            );
+
+            int totalTransactionCount = pastLowValueTxList.size() + 1;
+
+            if (totalTransactionCount > MAX_ALLOWED_TX_COUNT) {
+                return Optional.of(String.format(
+                        "Card testing signature detected: Account executed %d low-value TRANSPORTATION " +
+                                "transactions (under R80.00) within a rolling %d-minute window.",
+                        totalTransactionCount, TIME_WINDOW_MINUTES
+                ));
+            }
+        }
         return Optional.empty();
     }
 }

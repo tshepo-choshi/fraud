@@ -6,7 +6,6 @@ import com.example.fraudapp.repository.TransactionRepository;
 
 import java.math.BigDecimal;
 import java.math.RoundingMode;
-import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
@@ -22,8 +21,7 @@ public class TransferAvgRule implements RulesEngine{
     @Override
     public Optional<String> evaluateTransaction(Transaction transaction) {
         if(transaction.getCategory() == Category.TRANSFER) {
-            assert repository != null;
-            List<Transaction> transactionList = repository.findByAccountIdAndCategory(transaction.getAccountId(), Category.TRANSFER.toString());
+            List<Transaction> transactionList = repository.findByAccountIdAndCategory(transaction.getAccountId(), Category.TRANSFER);
             BigDecimal transactionSum = BigDecimal.ZERO;
 
             if(!transactionList.isEmpty()) {
@@ -33,7 +31,7 @@ public class TransferAvgRule implements RulesEngine{
                 BigDecimal transactionAvg = transactionSum.divide(new BigDecimal(transactionList.size()),2, RoundingMode.HALF_UP);
 
                 if(transaction.getAmount().compareTo(transactionAvg.multiply(multiplier)) > 0){
-                    return Optional.of("Transaction total exceeds usual average transaction amount");
+                    return Optional.of("Transaction total exceeds usual average transaction amount (Transfer)");
                 }
             }
         }

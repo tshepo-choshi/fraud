@@ -13,7 +13,7 @@ public class UtilityMaxRule implements RulesEngine{
     public Optional<String> evaluateTransaction(Transaction transaction) {
         if(transaction.getCategory() == Category.UTILITY){
             if (transaction.getAmount().compareTo(MAX_TRANSACTION) > 0) {
-                return Optional.of("Transaction total exceeds limit of R5000");
+                return Optional.of("Transaction total exceeds limit of R5000 (UTILITY)");
             }
         }
         return Optional.empty();
